@@ -263,3 +263,127 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
   .real-life-scenario{grid-template-columns:1fr;gap:14px;padding:18px}
   .scenario-caveat{grid-column:auto}
 }
+
+/* Exhibition pages use the full landscape screen instead of a scrolling document. */
+@media(min-width:981px) and (min-height:700px){
+  body.exhibition-mode,.exhibition-mode .app-shell{width:100%;height:100dvh;min-height:0;overflow:hidden}
+  .exhibition-mode .site-header{position:relative;height:70px;min-height:70px;padding:6px clamp(10px,1vw,18px);gap:12px}
+  .exhibition-mode .brand-mark{width:38px;height:38px}
+  .exhibition-mode .nav{padding:9px 11px}
+  .exhibition-mode main{width:100%;height:calc(100dvh - 70px);min-height:0;margin:0;padding:10px 14px 12px;overflow:hidden}
+  .exhibition-mode .view.active{height:100%;min-height:0;overflow:hidden}
+  .exhibition-mode .site-footer{display:none}
+
+  .exhibition-mode #view-overview{display:grid;grid-template-rows:minmax(230px,1fr) auto auto auto;gap:12px}
+  .exhibition-mode #view-overview .hero{min-height:0;height:100%;padding:clamp(22px,3vw,48px);border-radius:20px}
+  .exhibition-mode #view-overview .hero-art{min-height:0;height:100%}
+  .exhibition-mode #view-overview .hero h1{margin:10px 0;font-size:clamp(44px,4.4vw,64px)}
+  .exhibition-mode #view-overview .hero-copy>p{font-size:18px;line-height:1.45}
+  .exhibition-mode #view-overview .hero-copy .button{margin-top:16px}
+  .exhibition-mode #view-overview .home-flow{margin:0}
+  .exhibition-mode #view-overview .home-flow-heading{margin-bottom:9px}
+  .exhibition-mode #view-overview .home-flow-heading h2{font-size:clamp(23px,2.1vw,29px)}
+  .exhibition-mode #view-overview .home-flow-cards{gap:10px}
+  .exhibition-mode #view-overview .flow-card{min-height:72px;padding:11px 14px}
+  .exhibition-mode #view-overview .flow-number{flex-basis:36px;width:36px;height:36px}
+  .exhibition-mode #view-overview .flow-card p{font-size:14px}
+  .exhibition-mode #view-overview .science-note{margin:0;padding:10px 14px}
+  .exhibition-mode #view-overview .science-note p{font-size:15px;line-height:1.4}
+  .exhibition-mode #view-overview .exhibition-summary{min-height:116px;margin:0;padding:14px 18px;gap:14px}
+  .exhibition-mode #view-overview .exhibition-summary-heading h2{font-size:24px}
+  .exhibition-mode #view-overview .concept-steps article{min-height:74px;padding:5px 13px}
+  .exhibition-mode #view-overview .concept-steps article>p{font-size:16px;line-height:1.35}
+
+  .exhibition-mode #view-lab{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+  .exhibition-mode #view-lab .lab-page-heading{padding:0 0 2px}
+  .exhibition-mode #view-lab .lab-page-heading h1{margin:1px 0;font-size:32px}
+  .exhibition-mode #view-lab .lab-page-heading>p{font-size:15px;line-height:1.3}
+  .exhibition-mode #view-lab .lab-upper-grid{height:100%;min-height:0;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:14px}
+  .exhibition-mode #view-lab .lab-dna-panel,.exhibition-mode #view-lab .crop-setup-panel{height:100%;min-height:0;overflow:hidden;padding:14px}
+  .exhibition-mode #view-lab .lab-dna-panel{display:flex;flex-direction:column}
+  .exhibition-mode #view-lab .lab-dna-panel .dna-canvas{height:auto!important;min-height:0!important;flex:1 1 0!important;margin-top:8px}
+  .exhibition-mode #view-lab .lab-dna-panel .legend{margin-top:8px;font-size:15px}
+  .exhibition-mode #view-lab .lab-dna-panel .trait-options{gap:8px;margin-top:10px}
+  .exhibition-mode #view-lab .lab-dna-panel .trait-option{min-height:76px;padding:9px}
+  .exhibition-mode #view-lab .lab-dna-panel .trait-option strong{font-size:15px}
+  .exhibition-mode #view-lab .lab-dna-panel .trait-option small{font-size:15px}
+  .exhibition-mode #view-lab .trait-status{margin-top:8px;padding:8px 10px;font-size:15px!important;line-height:1.35}
+  .exhibition-mode #view-lab .lab-dna-panel .model-caveat{margin-top:6px;font-size:15px;line-height:1.35}
+  .exhibition-mode #view-lab .crop-setup-panel{display:flex;flex-direction:column}
+  .exhibition-mode #view-lab .crop-setup-panel .active-feature{display:none}
+  .exhibition-mode #view-lab .crop-setup-panel>label{margin-top:8px;font-size:16px}
+  .exhibition-mode #view-lab .crop-setup-panel select{margin-top:4px;padding:9px 11px;font-size:16px}
+  .exhibition-mode #view-lab .scenario-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:7px}
+  .exhibition-mode #view-lab .scenario-controls .range-control{padding:7px 8px;border:1px solid #e2e9df;border-radius:8px;background:#fbfcf9}
+  .exhibition-mode #view-lab .scenario-controls .range-control:last-child{grid-column:auto}
+  .exhibition-mode #view-lab .scenario-controls .range-control label{gap:4px;font-size:15px;line-height:1.2}
+  .exhibition-mode #view-lab .scenario-controls .range-control output{font-size:15px}
+  .exhibition-mode #view-lab .scenario-controls .range-control input{height:20px;margin-top:4px}
+  .exhibition-mode #view-lab .compact-results{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;min-height:0;flex:1 1 auto;margin-top:9px;padding-top:9px}
+  .exhibition-mode #view-lab .compact-results .metric-grid{gap:7px}
+  .exhibition-mode #view-lab .compact-results .metric-card{min-height:64px;padding:6px 8px}
+  .exhibition-mode #view-lab .compact-results .metric-card>span{font-size:12px}
+  .exhibition-mode #view-lab .compact-results .metric-card>strong{margin:0;font-size:23px}
+  .exhibition-mode #view-lab .compact-results .metric-card>small{font-size:13px}
+  .exhibition-mode #view-lab .compact-results .result-detail-grid{height:100%;min-height:0;grid-template-columns:minmax(0,1.2fr) minmax(170px,.8fr);gap:8px;margin:0}
+  .exhibition-mode #view-lab .compact-results .chart-panel,.exhibition-mode #view-lab .compact-results .interpretation-panel{min-height:0;padding:9px}
+  .exhibition-mode #view-lab .compact-results .panel-heading h3,.exhibition-mode #view-lab .compact-results .interpretation-panel h3{margin-top:4px;font-size:16px}
+  .exhibition-mode #view-lab .compact-results .chart-wrap{height:clamp(82px,12vh,125px);margin-top:5px;padding:6px}
+  .exhibition-mode #view-lab .compact-results .interpretation-panel p{margin-top:6px;font-size:15px;line-height:1.3}
+  .exhibition-mode #view-lab .compact-results .interpretation-panel .result-caveat{font-size:12px!important}
+  .exhibition-mode #view-lab .tradeoff-section{min-height:0;margin:0;padding:8px 9px}
+  .exhibition-mode #view-lab .tradeoff-heading{margin-bottom:6px}
+  .exhibition-mode #view-lab .tradeoff-heading .eyebrow{font-size:10px}
+  .exhibition-mode #view-lab .tradeoff-heading h3{margin-top:2px;font-size:16px}
+  .exhibition-mode #view-lab .tradeoff-current{font-size:12px}
+  .exhibition-mode #view-lab .tradeoff-grid{gap:7px}
+  .exhibition-mode #view-lab .tradeoff-card{padding:7px 8px}
+  .exhibition-mode #view-lab .tradeoff-card h4{font-size:15px}
+  .exhibition-mode #view-lab .tradeoff-card p{margin-top:3px;font-size:15px;line-height:1.25}
+
+  .exhibition-mode #view-examples{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+  .exhibition-mode #view-examples .evidence-page-heading{padding:0 0 4px}
+  .exhibition-mode #view-examples .evidence-page-heading h1{margin:2px 0;font-size:32px}
+  .exhibition-mode #view-examples .evidence-page-heading>p{font-size:15px;line-height:1.3}
+  .exhibition-mode #view-examples .real-examples-grid{height:100%;min-height:0;gap:10px}
+  .exhibition-mode #view-examples .real-example-card{min-height:0;padding:10px 12px 12px}
+  .exhibition-mode #view-examples .real-example-card .evidence-art{height:clamp(58px,8vh,82px);margin-bottom:8px;font-size:42px}
+  .exhibition-mode #view-examples .real-example-card>.tag{min-height:22px;font-size:9px}
+  .exhibition-mode #view-examples .real-example-card h2{margin-top:7px;margin-bottom:4px;font-size:20px}
+  .exhibition-mode #view-examples .real-example-card>p{font-size:15px;line-height:1.3}
+  .exhibition-mode #view-examples .real-example-card .example-takeaway{margin-top:7px;padding-top:7px;font-size:14px}
+  .exhibition-mode #view-examples .real-life-scenario{min-height:0;gap:10px 16px;margin:0;padding:12px 14px}
+  .exhibition-mode #view-examples .scenario-story h2{margin:4px 0 6px;font-size:21px}
+  .exhibition-mode #view-examples .scenario-story>p{margin-top:5px;font-size:15px;line-height:1.35}
+  .exhibition-mode #view-examples .scenario-story .scenario-tradeoff{margin-top:7px;padding:7px 9px}
+  .exhibition-mode #view-examples .scenario-source{margin-top:6px;font-size:14px}
+  .exhibition-mode #view-examples .scenario-try{padding:11px}
+  .exhibition-mode #view-examples .scenario-try h3{font-size:17px}
+  .exhibition-mode #view-examples .scenario-try ul{gap:3px;margin:6px 0 8px;font-size:15px}
+  .exhibition-mode #view-examples .scenario-try .button{min-height:38px;padding:7px 10px;font-size:14px}
+  .exhibition-mode #view-examples .scenario-caveat{font-size:14px}
+  .exhibition-mode #view-examples .evidence-lower-grid{display:none}
+
+  .exhibition-mode #view-sources{display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px}
+  .exhibition-mode #view-sources .evidence-page-heading{padding:0 0 4px}
+  .exhibition-mode #view-sources .evidence-page-heading h1{margin:2px 0;font-size:32px}
+  .exhibition-mode #view-sources .evidence-page-heading>p{font-size:15px;line-height:1.3}
+  .exhibition-mode #view-sources .standalone-sources{display:flex;flex-direction:column;min-height:0;margin:0;padding:0;border:0}
+  .exhibition-mode #view-sources .sources-heading{flex:0 0 auto;margin:0 0 8px}
+  .exhibition-mode #view-sources .sources-heading h2{margin-top:3px;font-size:22px}
+  .exhibition-mode #view-sources .sources-heading>p{font-size:13px}
+  .exhibition-mode #view-sources .sources-list{flex:1 1 auto;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:7px}
+  .exhibition-mode #view-sources .source-link{min-height:0;padding:8px 11px}
+  .exhibition-mode #view-sources .source-link strong{font-size:15px;line-height:1.25}
+  .exhibition-mode #view-sources .source-link small{margin-top:2px;font-size:15px;line-height:1.25}
+  .exhibition-mode #view-sources .sources-note{flex:0 0 auto;margin-top:6px;font-size:12px}
+}
+
+@media(min-width:981px) and (min-height:700px) and (max-height:820px){
+  .exhibition-mode #view-overview .exhibition-summary{min-height:104px;padding:11px 15px}
+  .exhibition-mode #view-overview .concept-steps article{min-height:66px;padding-top:3px;padding-bottom:3px}
+  .exhibition-mode #view-lab .lab-dna-panel .trait-option{min-height:68px}
+  .exhibition-mode #view-lab .compact-results .chart-wrap{height:clamp(78px,11vh,100px)}
+  .exhibition-mode #view-examples .real-example-card .evidence-art{height:58px}
+  .exhibition-mode #view-sources .source-link{padding:7px 9px}
+}

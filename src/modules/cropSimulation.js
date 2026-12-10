@@ -28,19 +28,19 @@ function getTradeoffs({trait,pest,water,effectiveness}){
       ?"Few insects in this example, so there is less damage for this feature to prevent."
       :effectiveness<25
         ?"At this setting, the model shows only a small drop in insect damage."
-        :"It may protect against some insects. The EPA says Bt maize or cotton can mean fewer chemical insecticides.";
+        :"It may protect against some caterpillars. The EPA says Bt maize can reduce some insecticide use.";
     const caution=effectiveness===0
-      ?"At zero, the model gives no protection. In real Bt crops, some pests can adapt and survive. A nearby non-Bt patch (a refuge) and pest checks help slow this."
+      ?"At zero, the model gives no protection. Pests can adapt to Bt; nearby non-Bt refuge crops and pest checks help slow this."
       :pest>=70
-        ?"Many insects in this setting make pest management important. Some pests can adapt and survive Bt; non-Bt refuge crops and pest checks help slow this."
-        :"Pests can adapt and survive Bt over time. A nearby patch of non-Bt crop (a refuge) and pest checks help slow this. The demo does not model that.";
+        ?"Pests can adapt to Bt. Non-Bt refuge crops and pest checks help slow this."
+        :"Pests can adapt to Bt. Nearby non-Bt refuge crops and pest checks help slow this.";
     return {benefit,caution};
   }
   if(trait==="tolerance"){
     const benefit=water<35
       ?effectiveness<30
         ?"Water is scarce, but the model shows little help at this trait-effect setting."
-        :"Low water makes this feature more relevant in the model. USDA research found that drought responses differed among specific cotton and soybean varieties."
+        :"Low water makes this feature matter more here. USDA found different drought responses among tested crop types."
       :effectiveness<25
         ?"At this low setting, the model shows little help."
         :water>70
@@ -49,18 +49,18 @@ function getTradeoffs({trait,pest,water,effectiveness}){
     const caution=effectiveness<25
       ?"At this setting, the model shows little help. Even drought-tolerant plants still need water."
       :water<20
-        ?"Even drought-tolerant plants need water. A severe shortage can still limit growth."
-        :"This feature cannot replace water. Results depend on the plant type, soil, and season.";
+        ?"Even drought-tolerant crops need water. Severe shortages can still limit growth."
+        :"This feature cannot replace water. Results depend on crop type, soil, and season.";
     return {benefit,caution};
   }
   const benefit=water<25
-    ?"Very low water reduces this feature's score effect in the model. Crops with added nutrients may improve diets that lack those nutrients, if people eat them."
+    ?"Very low water lowers this feature's score effect here. Added-nutrient crops may help when people lack that nutrient and eat the crop."
     :pest>75
-      ?"High insect risk lowers this feature's score effect in the model. Crops with added nutrients may help if people eat them and lack those nutrients."
-      :"Crops with added nutrients may improve diets that lack those nutrients, if people eat them.";
+      ?"High insect risk lowers this feature's score effect here. Added-nutrient crops may help people who eat them and lack that nutrient."
+      :"Added-nutrient staple crops may help when people lack that nutrient and eat the crop.";
   const caution=effectiveness<25
     ?"This low setting adds little to the made-up score. The score cannot tell us how much nutrient is in a real crop."
-    :"The score is not a nutrient test. Real benefit depends on how much is eaten, how well the nutrient is absorbed, and how much remains after cooking or storage.";
+    :"The score is not a nutrient test. Real benefit depends on diet, absorption, and how much nutrient remains after cooking or storage.";
   return {benefit,caution};
 }
 function run(){
@@ -75,13 +75,13 @@ function run(){
   chart.data.datasets[0].data=[r.baseline,r.modified];chart.update();
   if(input.trait==="nutrition"){
     $("resultTitle").textContent=r.difference===0?"No change in this example":`Example nutrition effect: +${r.difference} points`;
-    $("resultText").textContent=r.difference===0?"The trait effect is set to zero. Raise it to see a change.":"Here, more water raises the crop score, while insect damage lowers it. The nutrition feature adds an assumed benefit. These points do not measure real nutrients.";
+    $("resultText").textContent=r.difference===0?"The feature adds no points at this setting.":"Water raises this example score and insect risk lowers it. The score does not measure real nutrients.";
   }else if(r.difference===0){
     $("resultTitle").textContent="No score change in this example";
-    $("resultText").textContent="A trait helps with the problem it was made for. These settings show no extra points.";
+    $("resultText").textContent="These settings show no extra points for this feature.";
   }else{
     $("resultTitle").textContent=`The score rises by ${r.difference} points`;
-    $("resultText").textContent=`In this made-up ${cropNames[input.crop]} example, the trait reduces some ${input.trait==="resistance"?"insect damage":"water shortage"}. Real plants may respond differently.`;
+    $("resultText").textContent=`In this made-up ${cropNames[input.crop]} example, the feature reduces some ${input.trait==="resistance"?"insect damage":"water stress"}. Real crops may respond differently.`;
   }
 }
 ["crop","pest","water","eff"].forEach(id=>$(id).addEventListener("input",run));
