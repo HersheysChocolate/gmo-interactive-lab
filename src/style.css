@@ -274,7 +274,7 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
   .exhibition-mode .view.active{height:100%;min-height:0;overflow:hidden}
   .exhibition-mode .site-footer{display:none}
 
-  .exhibition-mode #view-overview{display:grid;grid-template-rows:minmax(230px,1fr) auto auto auto;gap:12px}
+  .exhibition-mode #view-overview.active{display:grid;grid-template-rows:minmax(230px,1fr) auto auto auto;gap:12px}
   .exhibition-mode #view-overview .hero{min-height:0;height:100%;padding:clamp(22px,3vw,48px);border-radius:20px}
   .exhibition-mode #view-overview .hero-art{min-height:0;height:100%}
   .exhibition-mode #view-overview .hero h1{margin:10px 0;font-size:clamp(44px,4.4vw,64px)}
@@ -294,7 +294,7 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
   .exhibition-mode #view-overview .concept-steps article{min-height:74px;padding:5px 13px}
   .exhibition-mode #view-overview .concept-steps article>p{font-size:16px;line-height:1.35}
 
-  .exhibition-mode #view-lab{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+  .exhibition-mode #view-lab.active{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
   .exhibition-mode #view-lab .lab-page-heading{padding:0 0 2px}
   .exhibition-mode #view-lab .lab-page-heading h1{margin:1px 0;font-size:32px}
   .exhibition-mode #view-lab .lab-page-heading>p{font-size:15px;line-height:1.3}
@@ -341,7 +341,7 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
   .exhibition-mode #view-lab .tradeoff-card h4{font-size:15px}
   .exhibition-mode #view-lab .tradeoff-card p{margin-top:3px;font-size:15px;line-height:1.25}
 
-  .exhibition-mode #view-examples{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+  .exhibition-mode #view-examples.active{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
   .exhibition-mode #view-examples .evidence-page-heading{padding:0 0 4px}
   .exhibition-mode #view-examples .evidence-page-heading h1{margin:2px 0;font-size:32px}
   .exhibition-mode #view-examples .evidence-page-heading>p{font-size:15px;line-height:1.3}
@@ -364,7 +364,7 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
   .exhibition-mode #view-examples .scenario-caveat{font-size:14px}
   .exhibition-mode #view-examples .evidence-lower-grid{display:none}
 
-  .exhibition-mode #view-sources{display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px}
+  .exhibition-mode #view-sources.active{display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px}
   .exhibition-mode #view-sources .evidence-page-heading{padding:0 0 4px}
   .exhibition-mode #view-sources .evidence-page-heading h1{margin:2px 0;font-size:32px}
   .exhibition-mode #view-sources .evidence-page-heading>p{font-size:15px;line-height:1.3}
