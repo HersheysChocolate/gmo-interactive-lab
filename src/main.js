@@ -24,6 +24,14 @@ function selectTrait(id){
   window.dispatchEvent(new CustomEvent("gmo:trait-selected",{detail:{id}}));
 }
 traitOptions.forEach(card=>card.addEventListener("click",()=>selectTrait(card.dataset.trait)));
+document.querySelector("#try-maize-scenario").addEventListener("click",()=>{
+  document.querySelector("#crop").value="maize";
+  document.querySelector("#pest").value=85;
+  document.querySelector("#water").value=65;
+  document.querySelector("#eff").value=70;
+  selectTrait("resistance");
+  ["crop","pest","water","eff"].forEach(id=>document.querySelector(`#${id}`).dispatchEvent(new Event("input",{bubbles:true})));
+});
 window.addEventListener("gmo:reset",()=>selectTrait("resistance"));
 selectTrait("resistance");
 
