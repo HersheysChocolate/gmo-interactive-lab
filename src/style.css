@@ -154,14 +154,6 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
 .real-example-card .evidence-art{height:145px;margin-bottom:16px;font-size:58px}
 .real-example-card>p{min-height:0;margin-bottom:0}
 .real-example-card .example-takeaway{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:#49604d;font-size:14px}
-.evidence-lower-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px;margin-top:17px;align-items:stretch}
-.evidence-lower-grid .panel{padding:24px}
-.evidence-lower-grid h2{margin:8px 0 12px;font:600 25px/1.2 var(--display);letter-spacing:-.03em}
-.evidence-lower-grid p,.evidence-lower-grid li{color:#59695e;font-size:16px;line-height:1.6}
-.evidence-lower-grid p{margin:10px 0 0}
-.evidence-lower-grid ul,.evidence-lower-grid ol{display:grid;gap:8px;margin:14px 0 0;padding-left:24px}
-.evidence-lower-grid li{padding-left:3px}
-.model-boundary{margin-top:16px!important;padding:12px 14px;border-left:3px solid #83a957;border-radius:0 8px 8px 0;background:#f0f5ea}
 .sources-section{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .sources-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:14px}
 .sources-heading h2{margin:7px 0 0;font:600 30px/1.1 var(--display);letter-spacing:-.04em}
@@ -175,9 +167,9 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
 .source-link small{margin-top:3px;color:#67766b;font-size:14px;line-height:1.4}
 .source-link>b{flex:0 0 auto;color:#47744b;font-size:20px}
 .sources-note{margin:12px 0 0;color:#748177;font-size:13px;line-height:1.5}
-.exhibition-mode .evidence-lower-grid p,.exhibition-mode .evidence-lower-grid li,.exhibition-mode .source-link strong{font-size:18px}
+.exhibition-mode .source-link strong{font-size:18px}
 .exhibition-mode .source-link small{font-size:16px}
-@media(max-width:760px){.evidence-lower-grid,.sources-list{grid-template-columns:1fr}.sources-heading{align-items:flex-start;flex-direction:column;gap:8px}.sources-heading h2{font-size:27px}.evidence-lower-grid .panel{padding:18px}.real-example-card>p{font-size:15px}}
+@media(max-width:760px){.sources-list{grid-template-columns:1fr}.sources-heading{align-items:flex-start;flex-direction:column;gap:8px}.sources-heading h2{font-size:27px}.real-example-card>p{font-size:15px}}
 
 .exhibition-summary{display:none}
 .exhibition-mode .exhibition-summary{display:grid;grid-template-columns:minmax(230px,.62fr) minmax(0,1.38fr);align-items:center;gap:22px;min-height:156px;margin-top:clamp(16px,2vh,25px);padding:20px 24px;border:1px solid #285f3d;border-radius:16px;background:linear-gradient(112deg,#103522,#1b5737);box-shadow:0 12px 28px #183d2520}
@@ -343,34 +335,27 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
   .exhibition-mode #view-lab .tradeoff-card h4{font-size:15px}
   .exhibition-mode #view-lab .tradeoff-card p{margin-top:3px;font-size:15px;line-height:1.25}
 
-  .exhibition-mode #view-examples.active{display:grid;grid-template-rows:auto minmax(220px,.9fr) auto minmax(180px,.65fr);gap:8px}
+  .exhibition-mode #view-examples.active{display:grid;grid-template-rows:auto minmax(320px,.9fr) minmax(210px,.65fr);gap:10px}
   .exhibition-mode #view-examples .evidence-page-heading{padding:0 0 4px}
-  .exhibition-mode #view-examples .evidence-page-heading h1{margin:2px 0;font-size:32px}
-  .exhibition-mode #view-examples .evidence-page-heading>p{font-size:15px;line-height:1.3}
+  .exhibition-mode #view-examples .evidence-page-heading h1{margin:2px 0;font-size:36px}
+  .exhibition-mode #view-examples .evidence-page-heading>p{font-size:17px;line-height:1.35}
   .exhibition-mode #view-examples .real-examples-grid{height:100%;min-height:0;gap:10px}
   .exhibition-mode #view-examples .real-example-card{display:flex;flex-direction:column;min-height:0;padding:10px 12px 12px}
-  .exhibition-mode #view-examples .real-example-card .evidence-art{height:clamp(58px,8vh,82px);margin-bottom:8px;font-size:42px}
-  .exhibition-mode #view-examples .real-example-card>.tag{min-height:22px;font-size:9px}
-  .exhibition-mode #view-examples .real-example-card h2{margin-top:7px;margin-bottom:4px;font-size:20px}
-  .exhibition-mode #view-examples .real-example-card>p{font-size:15px;line-height:1.3}
-  .exhibition-mode #view-examples .real-example-card .example-takeaway{margin-top:auto;padding-top:9px;font-size:15px;line-height:1.3}
-  .exhibition-mode #view-examples .real-life-scenario{min-height:0;gap:10px 16px;margin:0;padding:12px 14px}
-  .exhibition-mode #view-examples .scenario-story h2{margin:4px 0 6px;font-size:21px}
-  .exhibition-mode #view-examples .scenario-story>p{margin-top:5px;font-size:15px;line-height:1.35}
-  .exhibition-mode #view-examples .scenario-story .scenario-tradeoff{margin-top:7px;padding:7px 9px}
-  .exhibition-mode #view-examples .scenario-source{margin-top:6px;font-size:14px}
-  .exhibition-mode #view-examples .scenario-try{padding:11px}
-  .exhibition-mode #view-examples .scenario-try h3{font-size:17px}
-  .exhibition-mode #view-examples .scenario-try ul{gap:3px;margin:6px 0 8px;font-size:15px}
-  .exhibition-mode #view-examples .scenario-try .button{min-height:38px;padding:7px 10px;font-size:14px}
-  .exhibition-mode #view-examples .scenario-caveat{font-size:14px}
-  .exhibition-mode #view-examples .evidence-lower-grid{display:grid;min-height:0;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:8px;margin:0}
-  .exhibition-mode #view-examples .evidence-lower-grid .panel{min-height:0;padding:10px 12px}
-  .exhibition-mode #view-examples .evidence-lower-grid h2{margin:4px 0 6px;font-size:18px}
-  .exhibition-mode #view-examples .evidence-lower-grid p,.exhibition-mode #view-examples .evidence-lower-grid li{font-size:15px;line-height:1.3}
-  .exhibition-mode #view-examples .evidence-lower-grid p{margin-top:5px}
-  .exhibition-mode #view-examples .evidence-lower-grid ul,.exhibition-mode #view-examples .evidence-lower-grid ol{gap:3px;margin:6px 0 0;padding-left:20px}
-  .exhibition-mode #view-examples .model-boundary{margin-top:7px!important;padding:7px 9px}
+  .exhibition-mode #view-examples .real-example-card .evidence-art{height:clamp(88px,12vh,130px);margin-bottom:10px;font-size:56px}
+  .exhibition-mode #view-examples .real-example-card>.tag{min-height:25px;font-size:12px}
+  .exhibition-mode #view-examples .real-example-card h2{margin-top:9px;margin-bottom:6px;font-size:25px}
+  .exhibition-mode #view-examples .real-example-card>p{font-size:18px;line-height:1.4}
+  .exhibition-mode #view-examples .real-example-card .example-takeaway{margin-top:auto;padding-top:11px;font-size:17px;line-height:1.4}
+  .exhibition-mode #view-examples .real-life-scenario{min-height:0;gap:12px 18px;margin:0;padding:16px 18px}
+  .exhibition-mode #view-examples .scenario-story h2{margin:6px 0 8px;font-size:25px}
+  .exhibition-mode #view-examples .scenario-story>p{margin-top:7px;font-size:18px;line-height:1.4}
+  .exhibition-mode #view-examples .scenario-story .scenario-tradeoff{margin-top:10px;padding:9px 11px}
+  .exhibition-mode #view-examples .scenario-source{margin-top:8px;font-size:16px}
+  .exhibition-mode #view-examples .scenario-try{padding:15px}
+  .exhibition-mode #view-examples .scenario-try h3{font-size:21px}
+  .exhibition-mode #view-examples .scenario-try ul{gap:6px;margin:8px 0 10px;font-size:17px}
+  .exhibition-mode #view-examples .scenario-try .button{min-height:42px;padding:8px 12px;font-size:16px}
+  .exhibition-mode #view-examples .scenario-caveat{font-size:15px}
 
   .exhibition-mode #view-sources.active{display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px}
   .exhibition-mode #view-sources .evidence-page-heading{padding:0 0 4px}
@@ -380,8 +365,8 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
   .exhibition-mode #view-sources .sources-heading{flex:0 0 auto;margin:0 0 8px}
   .exhibition-mode #view-sources .sources-heading h2{margin-top:3px;font-size:22px}
   .exhibition-mode #view-sources .sources-heading>p{font-size:13px}
-  .exhibition-mode #view-sources .sources-list{flex:1 1 0;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:7px}
-  .exhibition-mode #view-sources .source-link{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) auto;align-items:center;min-height:0;padding:10px 12px;gap:12px}
+  .exhibition-mode #view-sources .sources-list{flex:0 0 auto;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(104px,auto));gap:7px}
+  .exhibition-mode #view-sources .source-link{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) auto;align-items:center;min-height:104px;padding:9px 11px;gap:10px}
   .exhibition-mode #view-sources .source-link>span:first-child{min-width:0}
   .exhibition-mode #view-sources .source-link strong{font-size:16px;line-height:1.25}
   .exhibition-mode #view-sources .source-link small{margin-top:3px;font-size:15px;line-height:1.3}
@@ -400,6 +385,12 @@ main{width:100%;max-width:none;margin:0;padding:18px clamp(12px,1.3vw,24px) 36px
   .exhibition-mode #view-overview .concept-steps article{min-height:66px;padding-top:3px;padding-bottom:3px}
   .exhibition-mode #view-lab .lab-dna-panel .trait-option{min-height:68px}
   .exhibition-mode #view-lab .compact-results .chart-wrap{min-height:0}
-  .exhibition-mode #view-examples .real-example-card .evidence-art{height:58px}
-  .exhibition-mode #view-sources .source-link{padding:7px 9px}
+  .exhibition-mode #view-examples.active{grid-template-rows:auto minmax(270px,.9fr) minmax(210px,.65fr);gap:8px}
+  .exhibition-mode #view-examples .real-example-card .evidence-art{height:clamp(78px,11vh,100px)}
+  .exhibition-mode #view-examples .real-example-card>p{font-size:17px}
+  .exhibition-mode #view-examples .real-life-scenario{padding:11px 13px}
+  .exhibition-mode #view-examples .scenario-story h2{font-size:22px}
+  .exhibition-mode #view-examples .scenario-story>p{font-size:16px;line-height:1.3}
+  .exhibition-mode #view-examples .scenario-try ul{font-size:16px}
+  .exhibition-mode #view-sources .source-link{min-height:100px;padding:8px 9px}
 }
