@@ -3,12 +3,15 @@ import "./style.css";
 import { initNavigation } from "./modules/navigation.js";
 import { initDnaExplorer } from "./modules/dnaExplorer.js";
 import "./modules/cropSimulation.js";
+
 initNavigation();
 const dna = initDnaExplorer();
+
 window.addEventListener("gmo:viewchange", (e) => {
   if (e.detail.view === "lab") requestAnimationFrame(() => dna.resize());
 });
 window.addEventListener("resize", () => dna.resize());
+
 const traitOptions = [...document.querySelectorAll(".trait-option")];
 const traitInfo = {
   resistance: { label: "Insect defense", color: "#f2a94a" },
@@ -25,12 +28,16 @@ function selectTrait(id) {
     card.setAttribute("aria-pressed", String(isSelected));
   });
   document.querySelector("#activeTrait").textContent = info.label;
-  document.querySelector("#dna-trait-result").textContent = `${info.label} selected. The marker and crop score update together.`;
-  window.dispatchEvent(new CustomEvent("gmo:trait-selected", { detail: { id } }));
+  document.querySelector("#dna-trait-result").textContent =
+    `${info.label} selected. The marker and crop score update together.`;
+  window.dispatchEvent(
+    new CustomEvent("gmo:trait-selected", { detail: { id } }),
+  );
 }
 traitOptions.forEach((card) => {
   card.addEventListener("click", () => selectTrait(card.dataset.trait));
 });
+
 // Load the real-life maize example into the controls with one click.
 document.querySelector("#try-maize-scenario").addEventListener("click", () => {
   document.querySelector("#crop").value = "maize";
@@ -45,6 +52,7 @@ document.querySelector("#try-maize-scenario").addEventListener("click", () => {
 });
 window.addEventListener("gmo:reset", () => selectTrait("resistance"));
 selectTrait("resistance");
+
 const exhibitButton = document.querySelector("#exhibit-toggle");
 // Remember the large-screen presentation setting between visits.
 function setExhibitionMode(enabled) {
@@ -54,6 +62,7 @@ function setExhibitionMode(enabled) {
   try {
     localStorage.setItem("gmo-exhibition-mode", String(enabled));
   } catch {
+    // The mode still works for this visit if browser storage is unavailable.
   }
   requestAnimationFrame(() => dna.resize());
 }
@@ -64,11 +73,13 @@ exhibitButton.addEventListener("click", async () => {
     try {
       await document.documentElement.requestFullscreen();
     } catch {
+      // The layout can still be used when the browser blocks full-screen mode.
     }
   } else if (!enabled && document.fullscreenElement) {
     try {
       await document.exitFullscreen();
     } catch {
+      // Keep the exhibition layout usable if full-screen exit is unavailable.
     }
   }
 });
@@ -79,4 +90,5 @@ document.addEventListener("fullscreenchange", () => {
 try {
   if (localStorage.getItem("gmo-exhibition-mode") === "true") setExhibitionMode(true);
 } catch {
+  // Exhibition mode remains available even when browser storage is disabled.
 }
